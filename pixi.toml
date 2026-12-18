@@ -32,6 +32,23 @@ bioconductor-s4vectors = "*"
 ty = ">=0.0.24,<0.0.25"
 r-tidyverse = ">=2.0.0,<3"
 r-uwot = ">=0.2.4,<0.3"
+tqdm = ">=4.70.1,<5"
+pyarrow = ">=24.0.0,<25"
 
 [tasks]
 qc = "Rscript -e \"rmarkdown::render('qc/geom_qc.Rmd', output_dir = 'qc', knit_root_dir = getwd())\""
+
+[pypi-dependencies]
+damply = ">=0.26.1, <0.27"
+
+[activation]
+# convenient variables which can be used in scripts
+env.CONFIG = "${PIXI_PROJECT_ROOT}/config"
+env.METADATA = "${PIXI_PROJECT_ROOT}/metadata"
+env.LOGS = "${PIXI_PROJECT_ROOT}/logs"
+env.RAWDATA = "${PIXI_PROJECT_ROOT}/data/rawdata"
+env.PROCDATA = "${PIXI_PROJECT_ROOT}/data/procdata"
+env.RESULTS = "${PIXI_PROJECT_ROOT}/data/results"
+env.SCRIPTS = "${PIXI_PROJECT_ROOT}/workflow/scripts"
+env.R_LIBS_USER = "${PIXI_PROJECT_ROOT}/.pixi/r-library"
+env.TAR = "/usr/bin/tar"
